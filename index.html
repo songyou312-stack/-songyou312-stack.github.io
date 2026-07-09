@@ -103,6 +103,14 @@
     margin-bottom:30px;
   }
   .hero-title em{font-style:italic;font-weight:500}
+  .lab-love{position:relative;display:inline-block;cursor:pointer}
+  .lab-love .w-lab{transition:opacity .45s ease}
+  .lab-love .w-love{
+    position:absolute;left:0;top:0;white-space:nowrap;
+    color:var(--kurenai);opacity:0;transition:opacity .45s ease;
+  }
+  .lab-love:hover .w-lab,.lab-love.on .w-lab{opacity:0}
+  .lab-love:hover .w-love,.lab-love.on .w-love{opacity:1}
   .hero-thesis{
     font-family:var(--serif-jp);
     font-weight:600;
@@ -187,6 +195,13 @@
     padding:16px 4px;border-bottom:1px solid var(--line);
     color:var(--ink-soft);font-size:.95rem;line-height:1.8;
   }
+  .member-list{list-style:none}
+  .member-list li{
+    display:grid;grid-template-columns:150px 1fr;gap:18px;
+    padding:14px 4px;border-bottom:1px solid var(--line);
+  }
+  .member-grade{color:var(--gray);font-size:.85rem;letter-spacing:.04em;padding-top:3px}
+  .member-names{color:var(--ink-soft)}
 
   /* ---------- research ---------- */
   .research-intro{max-width:40em;color:var(--ink-soft);margin-bottom:56px}
@@ -312,6 +327,7 @@
     .site-nav a::after{display:none}
     .pi{grid-template-columns:1fr;gap:20px}
     .prospect{padding:34px 24px}
+    .member-list li{grid-template-columns:1fr;gap:2px}
   }
   section[id]{scroll-margin-top:80px}
 </style>
@@ -352,17 +368,17 @@
         久保尊洋研究室
         <span class="en" lang="en">Kubo Laboratory</span>
       </p>
-      <h1 class="hero-title fade d2" lang="en"><em>Passion</em> Lab</h1>
-      <p class="hero-thesis fade d3">情熱の科学と、備えの心理学。</p>
+      <h1 class="hero-title fade d2" lang="en"><em>Passion</em> <span class="lab-love" id="labLove" title="Lab = Love"><span class="w-lab">Lab</span><span class="w-love">Love</span></span></h1>
+      <p class="hero-thesis fade d3">情熱と備えの心理学。</p>
       <p class="hero-lede fade d4">
         私たちは、すべての人と社会の幸福の実現のために、好きな活動や好きな人、好きな時間を、
-        互いに大切にし、尊重し続けるための研究に取り組んでいます。この考えのもと、
+        互いに大切にし、尊重し続けることが重要と考えています。この考えのもと、
         人を夢中にさせる「情熱」の仕組みと、その大切な日常を災害から守るための「心の備え」を、
         心理学の視点から探究しています。
       </p>
       <p class="hero-lede-en fade d4" lang="en">
-        For the happiness of all people and society, we study how we can keep valuing
-        and respecting what we love — our favorite activities, people, and time.
+        For the happiness of all people and society, we believe it is important to keep
+        valuing and respecting what we love — our favorite activities, people, and time.
         This idea drives our research on passion and psychological preparedness for disasters.
       </p>
       <div class="hero-foot fade d5">
@@ -475,6 +491,16 @@
             <a href="https://researchmap.jp/takahiro_kubo" target="_blank" rel="noopener">researchmap</a>
           </p>
         </div>
+      </div>
+
+      <div class="students reveal">
+        <h3>学生メンバー</h3>
+        <p lang="en">Students</p>
+        <ul class="member-list">
+          <li><span class="member-grade">修士課程2年（M2）</span><span class="member-names">永田 葵 ／ 山田 幸江 ／ 中澤 梨恵</span></li>
+          <li><span class="member-grade">学部4年（B4）</span><span class="member-names">茨木 慶太 ／ 黒田 咲希子</span></li>
+          <li><span class="member-grade">学部3年（B3）</span><span class="member-names">岩崎 真優 ／ 大池 さくら ／ 金丸 旺介 ／ 細谷 光優</span></li>
+        </ul>
       </div>
 
       <div class="students reveal">
@@ -601,6 +627,13 @@
     targets.forEach(function(el){ io.observe(el); });
   }
 
+  // Lab ⇄ Love（タップでも切り替え）
+  var labLove = document.getElementById('labLove');
+  if(labLove){
+    labLove.addEventListener('click', function(){
+      labLove.classList.toggle('on');
+    });
+  }
 </script>
 
 </body>
