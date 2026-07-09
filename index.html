@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passion Lab ｜ 久保尊洋研究室</title>
+<meta name="description" content="Passion Lab（久保尊洋研究室）は、情熱の二元モデル、災害への心理的備え、動機づけなど、人と社会の幸福に関わる心の働きを研究する心理学の研究室です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F5F2;
+    --ink:#211E1B;
+    --ink-soft:#4A463F;
+    --gray:#77726B;
+    --line:#DDD9D1;
+    --kurenai:#A32638;   /* 紅：情熱研究の軸 */
+    --ai:#274B6D;        /* 藍：防災研究の軸 */
+    --serif-jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans-jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    --serif-en:"Cormorant Garamond",Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans-jp);
+    font-size:15.5px;
+    line-height:1.95;
+    letter-spacing:.02em;
+    font-feature-settings:"palt";
+  }
+  ::selection{background:rgba(163,38,56,.16)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+  a:hover{color:var(--kurenai);border-color:var(--kurenai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--kurenai);outline-offset:3px;border-radius:2px}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,245,242,.85);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;border:none}
+  .brand:hover{color:var(--ink)}
+  .brand svg{display:block}
+  .brand-name{
+    font-family:var(--serif-en);
+    font-weight:600;font-size:1.02rem;
+    letter-spacing:.18em;text-transform:uppercase;
+  }
+  .site-nav{display:flex;gap:28px}
+  .site-nav a{
+    border:none;font-size:.82rem;letter-spacing:.14em;
+    color:var(--ink-soft);position:relative;padding:4px 0;
+  }
+  .site-nav a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:var(--kurenai);transition:width .3s;
+  }
+  .site-nav a:hover{color:var(--ink)}
+  .site-nav a:hover::after{width:100%}
+  .menu-btn{
+    display:none;background:none;border:1px solid var(--line);
+    padding:8px 14px;font-family:var(--sans-jp);font-size:.78rem;
+    letter-spacing:.12em;color:var(--ink);cursor:pointer;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:calc(100svh - 64px);
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;width:100%;padding:72px 0 88px}
+  .hero-affil{
+    font-size:.8rem;letter-spacing:.2em;color:var(--gray);
+    margin-bottom:34px;
+  }
+  .hero-affil .en{
+    display:block;font-family:var(--serif-en);font-style:italic;
+    letter-spacing:.08em;font-size:.86rem;margin-top:4px;
+  }
+  .hero-title{
+    font-family:var(--serif-en);
+    font-weight:500;
+    font-size:clamp(3.2rem,9vw,6.6rem);
+    line-height:1.02;
+    letter-spacing:.01em;
+    margin-bottom:30px;
+  }
+  .hero-title em{font-style:italic;font-weight:500}
+  .hero-thesis{
+    font-family:var(--serif-jp);
+    font-weight:600;
+    font-size:clamp(1.15rem,2.4vw,1.5rem);
+    letter-spacing:.14em;
+    margin-bottom:22px;
+  }
+  .hero-lede{max-width:33em;color:var(--ink-soft)}
+  .hero-lede-en{
+    font-family:var(--serif-en);font-style:italic;
+    font-size:1.02rem;color:var(--gray);
+    letter-spacing:.02em;margin-top:14px;max-width:36em;line-height:1.6;
+  }
+  .hero-foot{display:flex;align-items:center;gap:18px;margin-top:52px}
+  .rule-dual{height:2px;width:120px;background:linear-gradient(90deg,var(--kurenai),var(--ai))}
+  .hero-scroll{font-size:.72rem;letter-spacing:.3em;color:var(--gray);text-transform:uppercase}
+
+  .hero-vertical{
+    position:absolute;right:36px;top:50%;transform:translateY(-50%);
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:var(--serif-jp);font-weight:500;
+    font-size:1.05rem;letter-spacing:.42em;
+    color:var(--ink-soft);
+    z-index:2;
+  }
+  .hero-circles{
+    position:absolute;right:-60px;top:50%;
+    transform:translateY(-50%);
+    width:min(560px,58vw);height:auto;
+    z-index:1;pointer-events:none;
+  }
+  .hero-circles circle{
+    fill:none;stroke-width:1.1;
+    stroke-dasharray:1195;stroke-dashoffset:1195;
+  }
+  .c-red{stroke:var(--kurenai);opacity:.5}
+  .c-blue{stroke:var(--ai);opacity:.45}
+
+  /* load animation */
+  .fade{opacity:0;transform:translateY(16px)}
+  @media (prefers-reduced-motion: no-preference){
+    .fade{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+    .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}
+    .d4{animation-delay:.46s}.d5{animation-delay:.6s}
+    .hero-circles circle{animation:draw 1.8s ease .4s forwards}
+    .c-blue{animation-delay:.65s}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fade{opacity:1;transform:none}
+    .hero-circles circle{stroke-dashoffset:0}
+  }
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---------- sections ---------- */
+  .section{padding:100px 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    font-family:var(--serif-en);font-weight:600;
+    font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gray);margin-bottom:14px;
+  }
+  .sec-title{
+    font-family:var(--serif-jp);font-weight:600;
+    font-size:clamp(1.6rem,3.4vw,2rem);
+    letter-spacing:.1em;margin-bottom:8px;
+  }
+  .sec-sub{
+    font-family:var(--serif-en);font-style:italic;
+    color:var(--gray);font-size:1.02rem;margin-bottom:44px;line-height:1.5;
+  }
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- theses ---------- */
+  .thesis-list{list-style:none}
+  .thesis-list li{
+    padding:16px 4px;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);font-size:.95rem;line-height:1.8;
+  }
+
+  /* ---------- research ---------- */
+  .research-intro{max-width:40em;color:var(--ink-soft);margin-bottom:56px}
+  .theme{
+    border-left:2px solid var(--kurenai);
+    padding:6px 0 6px 30px;
+    margin-bottom:60px;
+  }
+  .theme:last-child{margin-bottom:0}
+  .theme-blue{border-left-color:var(--ai)}
+  .theme-ink{border-left-color:var(--ink)}
+  .theme-tag{
+    font-size:.76rem;letter-spacing:.22em;color:var(--gray);
+    margin-bottom:10px;
+  }
+  .theme-tag .en{font-family:var(--serif-en);font-style:italic;letter-spacing:.08em;margin-left:8px}
+  .theme h3{
+    font-family:var(--serif-jp);font-weight:600;
+    font-size:1.35rem;letter-spacing:.08em;margin-bottom:4px;
+  }
+  .theme-en-title{
+    font-family:var(--serif-en);font-style:italic;
+    color:var(--gray);font-size:1.04rem;margin-bottom:16px;line-height:1.5;
+  }
+  .theme p.jp{max-width:42em;color:var(--ink-soft);margin-bottom:12px}
+  .theme p.en{
+    max-width:46em;color:var(--gray);font-size:.9rem;line-height:1.7;
+    margin-bottom:14px;
+  }
+  .theme .kw{font-size:.8rem;color:var(--gray);letter-spacing:.06em}
+
+  /* ---------- members ---------- */
+  .pi{
+    display:grid;grid-template-columns:250px 1fr;gap:44px;
+    margin-bottom:64px;
+  }
+  .pi-name{
+    font-family:var(--serif-jp);font-weight:600;
+    font-size:1.7rem;letter-spacing:.14em;line-height:1.4;
+  }
+  .pi-name .en{
+    display:block;font-family:var(--serif-en);font-style:italic;font-weight:500;
+    font-size:1.05rem;letter-spacing:.06em;color:var(--gray);margin-top:6px;
+  }
+  .pi-role{font-size:.86rem;color:var(--gray);letter-spacing:.08em;margin-top:14px;line-height:1.8}
+  .pi-bio{color:var(--ink-soft);max-width:42em}
+  .pi-links{margin-top:16px;font-size:.88rem}
+  .students{margin-bottom:64px}
+  .students h3,.prospect h3{
+    font-family:var(--serif-jp);font-weight:600;
+    font-size:1.2rem;letter-spacing:.1em;margin-bottom:14px;
+  }
+  .students p{color:var(--gray)}
+  .prospect{
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-top:2px solid;
+    border-image:linear-gradient(90deg,var(--kurenai),var(--ai)) 1;
+    padding:44px 40px;
+  }
+  .prospect .en-sub{
+    font-family:var(--serif-en);font-style:italic;color:var(--gray);
+    font-size:1rem;margin-bottom:18px;line-height:1.5;
+  }
+  .prospect p.jp{color:var(--ink-soft);max-width:44em;margin-bottom:14px}
+  .prospect p.en{color:var(--gray);font-size:.9rem;line-height:1.7;max-width:46em;margin-bottom:20px}
+  .prospect .cta{
+    display:inline-block;border:1px solid var(--ink);
+    padding:10px 26px;font-size:.85rem;letter-spacing:.16em;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .prospect .cta:hover{background:var(--kurenai);border-color:var(--kurenai);color:#fff}
+
+  /* ---------- links ---------- */
+  .link-list{list-style:none}
+  .link-list li{border-bottom:1px solid var(--line)}
+  .link-list a{display:block;position:relative;padding:22px 44px 22px 4px;border:none}
+  .link-list .link-name{
+    display:block;font-family:var(--serif-jp);font-weight:600;
+    font-size:1.1rem;letter-spacing:.06em;transition:color .25s;
+  }
+  .link-list .link-desc{display:block;font-size:.85rem;color:var(--gray);margin-top:6px;line-height:1.7}
+  .link-list a::after{
+    content:"↗";position:absolute;right:10px;top:50%;
+    transform:translateY(-50%);color:var(--gray);
+    transition:color .25s,transform .25s;
+  }
+  .link-list a:hover .link-name{color:var(--kurenai)}
+  .link-list a:hover::after{color:var(--kurenai);transform:translateY(calc(-50% - 2px)) translateX(2px)}
+
+  /* ---------- contact ---------- */
+  .contact-block h3{
+    font-family:var(--serif-jp);font-weight:600;
+    font-size:1.15rem;letter-spacing:.1em;margin-bottom:14px;
+  }
+  .contact-block p{color:var(--ink-soft);margin-bottom:10px}
+  .contact-block .small{font-size:.85rem;color:var(--gray)}
+
+  /* ---------- footer ---------- */
+  .site-foot{border-top:1px solid var(--line);padding:44px 0 56px}
+  .foot-inner{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+  .foot-name{
+    font-family:var(--serif-en);font-weight:600;font-size:.95rem;
+    letter-spacing:.18em;text-transform:uppercase;
+  }
+  .foot-copy{font-size:.78rem;color:var(--gray);letter-spacing:.06em;line-height:1.8}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-vertical{display:none}
+    .hero-circles{opacity:.55;right:-140px}
+  }
+  @media (max-width:760px){
+    .section{padding:76px 0}
+    .menu-btn{display:block}
+    .site-nav{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+    }
+    .site-nav.open{display:flex}
+    .site-nav a{padding:16px 24px;border-bottom:1px solid var(--line);font-size:.9rem}
+    .site-nav a::after{display:none}
+    .pi{grid-template-columns:1fr;gap:20px}
+    .prospect{padding:34px 24px}
+  }
+  section[id]{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Passion Lab トップへ">
+      <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true">
+        <circle cx="9" cy="9" r="7.5" fill="none" stroke="#A32638" stroke-width="1.2" opacity=".85"/>
+        <circle cx="17" cy="9" r="7.5" fill="none" stroke="#274B6D" stroke-width="1.2" opacity=".8"/>
+      </svg>
+      <span class="brand-name">Passion Lab</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">MENU</button>
+    <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+      <a href="#research">Research</a>
+      <a href="#members">Members</a>
+      <a href="#links">Links</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <svg class="hero-circles" viewBox="0 0 620 620" aria-hidden="true">
+      <circle class="c-red"  cx="240" cy="310" r="190"/>
+      <circle class="c-blue" cx="380" cy="310" r="190"/>
+    </svg>
+    <p class="hero-vertical" aria-hidden="true">人はなぜ、夢中になるのか。</p>
+
+    <div class="wrap hero-inner">
+      <p class="hero-affil fade d1">
+        久保尊洋研究室
+        <span class="en" lang="en">Kubo Laboratory</span>
+      </p>
+      <h1 class="hero-title fade d2" lang="en"><em>Passion</em> Lab</h1>
+      <p class="hero-thesis fade d3">情熱の科学と、備えの心理学。</p>
+      <p class="hero-lede fade d4">
+        私たちは、すべての人と社会の幸福の実現のために、好きな活動や好きな人、好きな時間を、
+        互いに大切にし、尊重し続けるための研究に取り組んでいます。この考えのもと、
+        人を夢中にさせる「情熱」の仕組みと、その大切な日常を災害から守るための「心の備え」を、
+        心理学の視点から探究しています。
+      </p>
+      <p class="hero-lede-en fade d4" lang="en">
+        For the happiness of all people and society, we study how we can keep valuing
+        and respecting what we love — our favorite activities, people, and time.
+        This idea drives our research on passion and psychological preparedness for disasters.
+      </p>
+      <div class="hero-foot fade d5">
+        <span class="rule-dual" aria-hidden="true"></span>
+        <span class="hero-scroll">Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="section" id="research">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" lang="en">Research</p>
+        <h2 class="sec-title">研究テーマ</h2>
+        <p class="sec-sub" lang="en">What we study</p>
+        <p class="research-intro">
+          当研究室では、「情熱」と「防災」というふたつの領域を中心に、
+          人と社会の幸福に関わる心の働きを研究しています。
+        </p>
+      </div>
+
+      <article class="theme reveal">
+        <p class="theme-tag">情熱<span class="en" lang="en">Passion</span></p>
+        <h3>情熱の二元モデル</h3>
+        <p class="theme-en-title" lang="en">The Dualistic Model of Passion</p>
+        <p class="jp">
+          情熱の二元モデル（Vallerand et al., 2003）では、人が好きで、大切な活動に注ぐ
+          情熱（パッション）として、2つの種類が区別されます。<strong>調和的情熱</strong>（調和性パッション）は、
+          好きな活動が自分らしさと調和し、生活の他の領域と両立しながら続けられている状態を指します。
+          一方、<strong>強迫的情熱</strong>（強迫性パッション）は、活動が自己価値や周囲からの評価と強く結びつき、
+          駆り立てられるように没頭してしまう状態を指します。同じ熱中している状態に見えても、
+          両者はウェルビーイングや対人関係と異なる形で関連することが示されています（Curran et al., 2015）。
+        </p>
+        <p class="en" lang="en">
+          The Dualistic Model of Passion (Vallerand et al., 2003) distinguishes two types of passion
+          for activities that people love and value. Harmonious passion refers to a state in which
+          the activity is in harmony with one's sense of self and coexists with other life domains,
+          whereas obsessive passion refers to a state in which the activity is strongly tied to
+          self-worth and social approval, driving compulsive engagement. Although both may appear
+          as the same absorption, the two forms relate differently to well-being and
+          interpersonal functioning (Curran et al., 2015).
+        </p>
+        <p class="kw">Keywords：調和的情熱 ／ 強迫的情熱 ／ ウェルビーイング</p>
+      </article>
+
+      <article class="theme theme-blue reveal">
+        <p class="theme-tag">防災<span class="en" lang="en">Disaster Preparedness</span></p>
+        <h3>災害への心理的備え</h3>
+        <p class="theme-en-title" lang="en">Psychological Preparedness for Disasters</p>
+        <p class="jp">
+          災害への備えは、物資の備蓄や避難経路の確認といった物理的な準備だけでは完結しません。
+          <strong>心理的備え</strong>（psychological preparedness）とは、災害の脅威が迫る場面で生じる
+          自分の感情や身体の反応に気づき、それらを調整しながら、状況を落ち着いて捉えて
+          行動するための内的な備えを指します。知識や物の備えと並ぶもう1つの備えとして、
+          緊急時の冷静な判断と行動を支える基盤になります。
+        </p>
+        <p class="en" lang="en">
+          Psychological preparedness is an internal state of readiness for disaster threats:
+          being aware of one's own emotional and physical reactions under pressure,
+          and managing them to think clearly and act calmly.
+          Alongside physical preparation, it underpins sound judgment and action in emergencies.
+        </p>
+        <p class="kw">Keywords：心理的備え ／ PPDTS ／ 防災教育</p>
+      </article>
+
+      <article class="theme theme-ink reveal">
+        <p class="theme-tag">動機づけ<span class="en" lang="en">Motivation</span></p>
+        <h3>動機づけと基本的心理欲求</h3>
+        <p class="theme-en-title" lang="en">Motivation &amp; Basic Psychological Needs</p>
+        <p class="jp">
+          人はどのようなときに自ら動き出し、その行動を続けられるのでしょうか。
+          自己決定理論（Deci &amp; Ryan, 2000）は、<strong>自律性・有能感・関係性</strong>という
+          3つの基本的心理欲求を仮定し、その充足が自発的な動機づけとウェルビーイングを支えること、
+          反対に欲求の不満が不適応と結びつくことを明らかにしてきました。
+        </p>
+        <p class="en" lang="en">
+          Self-determination theory (Deci &amp; Ryan, 2000) posits three basic psychological needs —
+          autonomy, competence, and relatedness. Their satisfaction supports volitional motivation
+          and well-being, whereas their frustration is linked to maladjustment.
+        </p>
+        <p class="kw">Keywords：自己決定理論 ／ 基本的心理欲求 ／ 動機づけ ／ 行動継続</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= MEMBERS ================= -->
+  <section class="section" id="members">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" lang="en">Members</p>
+        <h2 class="sec-title">メンバー</h2>
+        <p class="sec-sub" lang="en">People</p>
+      </div>
+
+      <div class="pi reveal">
+        <div>
+          <p class="pi-name">久保 尊洋<span class="en" lang="en">Takahiro Kubo</span></p>
+          <p class="pi-role">
+            准教授（主宰）<br>
+            公認心理師・臨床心理士
+          </p>
+        </div>
+        <div>
+          <p class="pi-bio">
+            専門は臨床心理学。情熱の二元モデルと災害への心理的備え、well-being、
+            心理的レジリエンス、道徳性、インターネット中毒、動機づけ面接などの研究に取り組んでいます。
+          </p>
+          <p class="pi-links">
+            <a href="https://researchmap.jp/takahiro_kubo" target="_blank" rel="noopener">researchmap</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="students reveal">
+        <h3>これまでの修士論文</h3>
+        <p lang="en">Master's theses</p>
+        <ul class="thesis-list">
+          <li>アバター同一化と自己概念に関する研究</li>
+          <li>サイバーデートDVの被害および加害に関するリスク要因の研究</li>
+          <li>SNS上のボディ・トークが身体不満足感に及ぼす影響</li>
+          <li>向社会的行動をすると幸せになれるのか－ベネフィセンスに着目した検討－</li>
+        </ul>
+      </div>
+
+      <div class="prospect reveal">
+        <h3>研究室を志望する方へ</h3>
+        <p class="en-sub" lang="en">For prospective students</p>
+        <p class="jp">
+          心の仕組みを、データで丁寧に確かめたい人を歓迎します。研究室では、
+          質問紙調査・縦断調査・介入研究の設計から、統計解析、論文執筆までを一貫して学べます。
+          テーマは「情熱」や「防災」に限らず、心理学の枠組みで扱える問いであれば相談に応じます。
+          卒業研究や大学院進学を考えている方は、まずメールでご連絡ください。
+        </p>
+        <p class="en" lang="en">
+          We welcome students interested in motivation, passion, or disaster preparedness research.
+          If you are considering joining the lab, please feel free to reach out by email before applying.
+        </p>
+        <a class="cta" href="#contact">連絡先を見る — Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <section class="section" id="links">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" lang="en">Links</p>
+        <h2 class="sec-title">関連リンク</h2>
+        <p class="sec-sub" lang="en">Related sites</p>
+      </div>
+      <ul class="link-list reveal">
+        <li>
+          <a href="https://researchmap.jp/takahiro_kubo" target="_blank" rel="noopener">
+            <span class="link-name">researchmap（久保尊洋）</span>
+            <span class="link-desc">論文・学会発表などの業績一覧はこちらをご覧ください。 <span lang="en">— Full list of publications</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gakko-bosai.com" target="_blank" rel="noopener">
+            <span class="link-name">横浜国立大学 学校防災教育研究拠点</span>
+            <span class="link-desc">心理学・防災工学・気象学などの専門家と教師が協働し、新たな防災教育を創造する研究拠点です。 <span lang="en">— Research Center for School-based Disaster Education</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" lang="en">Contact</p>
+        <h2 class="sec-title">連絡先</h2>
+        <p class="sec-sub" lang="en">Get in touch</p>
+      </div>
+      <div class="contact-block reveal">
+        <h3>お問い合わせ</h3>
+        <p>
+          kubo-takahiro-kc [at] ynu.ac.jp<br>
+          <span class="small">（[at] を @ に変えて送信してください）</span>
+        </p>
+        <p class="small">
+          研究室見学、共同研究などのご相談も歓迎します。<br>
+          <span lang="en">Inquiries about lab visits and collaborations are welcome.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="rule-dual" aria-hidden="true"></span>
+    <p class="foot-name" lang="en">Passion Lab</p>
+    <p class="foot-copy">
+      久保尊洋研究室<br>
+      © <span id="year">2026</span> Passion Lab — Kubo Laboratory
+    </p>
+  </div>
+</footer>
+
+<script>
+  // 現在年
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // モバイルメニュー
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('siteNav');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // スクロール表示
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('in'); });
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+</script>
+
+</body>
+</html>
